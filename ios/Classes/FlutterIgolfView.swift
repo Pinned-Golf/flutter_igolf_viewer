@@ -1,3 +1,6 @@
+// IGolfViewer3D's arm64 simulator slice is an empty stub (the vendor ships
+// none): FlutterIgolfViewStub.swift stands in there.
+#if !(targetEnvironment(simulator) && arch(arm64))
 import Flutter
 import UIKit
 import CoreLocation
@@ -986,3 +989,4 @@ class FlutterIgolfView: NSObject, FlutterPlatformView, CourseRenderViewDelegate 
         _wrapperView.cleanup()
     }
 }
+#endif

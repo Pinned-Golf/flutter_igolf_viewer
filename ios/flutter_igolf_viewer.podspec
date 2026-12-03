@@ -30,14 +30,11 @@ A new Flutter plugin project.
   s.frameworks = 'GLKit', 'CoreLocation'
 
   # Flutter.framework does not contain a i386 slice.
-  # IGolfViewer3D.xcframework only supports x86_64 for simulator, not arm64
+  # IGolfViewer3D.xcframework has no arm64 simulator slice: there the plugin
+  # builds without it (see FlutterIgolfViewStub.swift).
   s.pod_target_xcconfig = {
     'DEFINES_MODULE' => 'YES',
-    'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386 arm64',
-    'VALID_ARCHS[sdk=iphonesimulator*]' => 'x86_64'
-  }
-  s.user_target_xcconfig = {
-    'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'arm64'
+    'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386'
   }
   s.swift_version = '5.0'
 end

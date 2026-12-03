@@ -1,6 +1,5 @@
 import Flutter
 import UIKit
-import IGolfViewer3D
 
 final class CourseViewerEventStreamHandler: NSObject, FlutterStreamHandler {
   private var eventSink: FlutterEventSink?
