@@ -1,6 +1,5 @@
 import Flutter
 import UIKit
-import IGolfViewer3D
 
 final class CourseViewerEventStreamHandler: NSObject, FlutterStreamHandler {
   private var eventSink: FlutterEventSink?
@@ -25,6 +24,7 @@ public final class SwiftFlutterIgolfViewerPlugin: NSObject, FlutterPlugin {
   private var viewerChannel: FlutterMethodChannel?
   private var courseDetailsChannel: FlutterMethodChannel?
   private var eventChannel: FlutterEventChannel?
+  private var courseViewerChannel: FlutterMethodChannel?
   private let eventStreamHandler = CourseViewerEventStreamHandler()
 
   public static func register(with registrar: FlutterPluginRegistrar) {
@@ -59,6 +59,10 @@ public final class SwiftFlutterIgolfViewerPlugin: NSObject, FlutterPlugin {
     )
     eventChannel.setStreamHandler(eventStreamHandler)
     self.eventChannel = eventChannel
+
+    #if targetEnvironment(simulator)
+    courseViewerChannel = SimulatorCourseViewerChannel.register(with: registrar.messenger())
+    #endif
   }
 
   public func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {

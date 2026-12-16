@@ -1,3 +1,6 @@
+// IGolfViewer3D ships no arm64 simulator build, so the simulator compiles
+// FlutterIgolfViewSimulator.swift instead of this file.
+#if !targetEnvironment(simulator)
 import Flutter
 import UIKit
 import CoreLocation
@@ -986,3 +989,4 @@ class FlutterIgolfView: NSObject, FlutterPlatformView, CourseRenderViewDelegate 
         _wrapperView.cleanup()
     }
 }
+#endif
